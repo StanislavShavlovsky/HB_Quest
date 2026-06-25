@@ -1207,7 +1207,7 @@ export function mountClashRoyale(
       const el = document.createElement('div')
       el.className = 'card'
       el.dataset.handIndex = String(i)
-      const portrait = PORTRAIT_MAP[card.id]
+      const portrait = (PORTRAITS as Record<string, string>)[card.id]
       el.innerHTML = `
         <span class="card-cost">${card.cost}</span>
         ${portrait ? `<img class="card-photo" src="${portrait}" alt="" />` : `<span class="card-icon">${card.icon}</span>`}
