@@ -1,3 +1,5 @@
+import { PORTRAITS } from '../data/assets'
+
 const W = 400
 const H = 560
 const RIVER_Y = H * 0.48
@@ -174,19 +176,9 @@ const CARD_POOL: Card[] = [
   { id: 'salute', name: 'Сальют', cost: 3, icon: '🎆', type: 'spell', radius: 58, damage: 380 },
 ]
 
-const PORTRAIT_MAP: Record<string, string> = {
-  vika: '/assets/Vika.jpg',
-  stas: '/assets/Stas.jpg',
-  polina: '/assets/Polina.jpg',
-  'egor-m': '/assets/Yahor M.jpg',
-  egor: '/assets/Yahor.jpg',
-  sergey: '/assets/Sergay.jpg',
-  masha: '/assets/Masha.jpg',
-  andrey: '/assets/Andrey.jpg',
-}
-
 const portraitImages: Record<string, HTMLImageElement> = {}
-Object.entries(PORTRAIT_MAP).forEach(([id, src]) => {
+Object.entries(PORTRAITS).forEach(([id, src]) => {
+  if (id === 'nikita' || id === 'villain' || id === 'unknown') return
   const img = new Image()
   img.src = src
   portraitImages[id] = img

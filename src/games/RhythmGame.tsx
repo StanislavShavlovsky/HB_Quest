@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { rhythmLane } from '../engine/keyboard'
+import { AUDIO } from '../data/assets'
 
 const LANES = 4
 const KEY_LABELS = ['A', 'S', 'D', 'F']
@@ -441,7 +442,7 @@ export function RhythmGame({ onWin }: Props) {
 
   return (
     <div className="rhythm-game">
-      <audio ref={audioRef} src="/audio/rhythm-track.mp3" preload="auto" />
+      <audio ref={audioRef} src={AUDIO.rhythm} preload="auto" />
 
       <header className="rhythm-header">
         <div className="rhythm-title-block">
